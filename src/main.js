@@ -72,6 +72,10 @@ function pointerAimStart(e){e.preventDefault();$("#aim-pad").setPointerCapture(e
 function pointerAimMove(e){if(!lastPointer||lastPointer.id!==e.pointerId)return;const dx=e.clientX-lastPointer.x,dy=e.clientY-lastPointer.y;state.yaw-=dx*.008;state.pitch=THREE.MathUtils.clamp(state.pitch+dy*.003,.08,.68);lastPointer={x:e.clientX,y:e.clientY,id:e.pointerId}}
 function pointerAimEnd(e){if(lastPointer&&lastPointer.id===e.pointerId){lastPointer=null}}
 $("#aim-pad").addEventListener("pointerdown",pointerAimStart);$("#aim-pad").addEventListener("pointermove",pointerAimMove);$("#aim-pad").addEventListener("pointerup",pointerAimEnd);$("#aim-pad").addEventListener("pointercancel",pointerAimEnd);
+canvas.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"){dragLook=true;lastPointer={x:e.clientX,y:e.clientY,id:e.pointerId};canvas.setPointerCapture(e.pointerId)}});
+canvas.addEventListener("pointermove",e=>{if(dragLook&&lastPointer&&lastPointer.id===e.pointerId)pointerAimMove(e)});
+canvas.addEventListener("pointerup",e=>{if(dragLook){dragLook=false;pointerAimEnd(e)}});
+canvas.addEventListener("click",e=>{if(e.pointerType==="mouse"&&!paused)breakTarget()});
 const joy=$("#joystick"),stick=$("#stick");let joyId=null;
 function joyMove(e){const r=joy.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,max=r.width*.31,len=Math.hypot(dx,dy),k=Math.min(1,max/(len||1));state.moveX=dx*k/max;state.moveY=dy*k/max;stick.style.transform="translate("+state.moveX*max+"px,"+state.moveY*max+"px)"}
 joy.addEventListener("pointerdown",e=>{joyId=e.pointerId;joy.setPointerCapture(e.pointerId);joyMove(e)});joy.addEventListener("pointermove",e=>{if(e.pointerId===joyId)joyMove(e)});function joyEnd(e){if(e.pointerId===joyId){joyId=null;state.moveX=state.moveY=0;stick.style.transform="translate(0,0)"}}joy.addEventListener("pointerup",joyEnd);joy.addEventListener("pointercancel",joyEnd);
