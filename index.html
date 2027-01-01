@@ -1,36 +1,47 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"/>
-<meta name="theme-color" content="#151a1c"/>
-<meta name="description" content="TerraWreck — a 3D heavy machinery terrain excavation game."/>
-<title>TerraWreck — Heavy Earthworks</title>
-<link rel="stylesheet" href="./src/style.css"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#172126">
+<meta name="description" content="TerraWreck: Relic Breakers — a cinematic 3D arcade monument restoration challenge.">
+<title>TerraWreck: Relic Breakers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./src/style.css">
 </head>
 <body>
-<div id="app">
-<canvas id="game" aria-label="TerraWreck 3D game world"></canvas>
-<div class="loading" id="loading"><div class="load-inner"><div class="load-logo">TERRAWRECK</div><div class="load-sub">HEAVY EARTHWORKS SIMULATOR</div><div class="load-bar"></div><small>BUILDING THE SITE…</small></div></div>
-<div class="hud">
- <div class="topbar">
-  <div class="brand"><div class="logo">T</div><div><strong>TERRAWRECK</strong><small>DESERT EXTRACTION SITE</small></div></div>
-  <div class="stats">
-   <div class="stat"><small>CREDITS</small><b class="gold" id="money">0</b></div>
-   <div class="stat"><small>SOIL</small><b id="dirt">0</b></div>
-   <div class="stat"><small>STONE</small><b id="stone">0</b></div>
+<main id="game-shell">
+<canvas id="game" aria-label="Three dimensional ancient monument arcade game"></canvas>
+<div id="loading" class="overlay"><div class="loader-mark">TERRAWRECK</div><div class="loader-sub">RELIC BREAKERS</div><div class="loader-track"><i></i></div><small id="load-status">PREPARING THE ANCIENT SITE</small></div>
+<section id="menu" class="screen">
+ <div class="menu-top"><div class="brand-mark">T</div><div><div class="eyebrow">AN ARCADE MONUMENT ADVENTURE</div><h1>TERRA<span>WRECK</span></h1></div></div>
+ <div class="menu-copy"><div class="gold-rule"></div><h2>RELIC<br>BREAKERS</h2><p>Five forgotten landmarks. Five monumental challenges. Shape the ruins, piece by piece.</p>
+ <button id="play" class="primary">ENTER THE EXPEDITION <b>↗</b></button>
+ <div class="menu-foot">TOUCH READY · DESKTOP READY · FULL SCREEN</div></div>
+</section>
+<section id="hud" class="hud hidden">
+ <header class="topbar">
+  <div class="brand-mini"><span class="brand-mark small">T</span><div><b>TERRAWRECK</b><small>RELIC BREAKERS</small></div></div>
+  <div class="mission"><small id="site-name">GIZA PLATEAU</small><b id="stage-name">THE SUN GATE</b></div>
+  <div class="top-actions"><button id="sound" class="glass-btn" aria-label="Toggle sound">♪</button><button id="full" class="glass-btn" aria-label="Fullscreen">⛶</button><button id="pause" class="glass-btn" aria-label="Pause">Ⅱ</button></div>
+ </header>
+ <div class="progress-wrap"><div class="progress-label"><span>RESTORATION METER</span><b id="progress-label">0%</b></div><div class="progress-track"><i id="progress-fill"></i></div></div>
+ <div class="objective" id="objective">CLEAR THE MARKED RELIC SECTIONS</div>
+ <div class="bottom-ui">
+  <div class="stage-dots" id="stage-dots"></div>
+  <div class="controls">
+   <div class="move-pad" id="move-pad"><div class="move-knob" id="move-knob"></div><span>MOVE</span></div>
+   <div class="right-controls"><button id="pulse" class="pulse-btn"><span>✦</span><b>RESONANCE</b><small>HOLD TO ACTIVATE</small></button><button id="jump" class="jump-btn">HOP</button></div>
   </div>
-  <div class="right-top"><button class="icon-btn" id="fullscreen" aria-label="Toggle fullscreen">⛶</button><button class="icon-btn" id="reset" aria-label="Reset progress">↻</button></div>
  </div>
- <div class="level-card"><b id="level">LEVEL 1</b><small>EXCAVATOR CLASS · E-01</small></div>
- <div class="toast" id="toast"></div>
- <div class="hint">DRIVE TO THE DIG SITE · HOLD DIG TO EXTRACT SOIL</div>
- <div class="bottom">
-  <div class="control-panel machine-info"><strong>EXCAVATOR · E-01</strong><small>FUEL <span id="fuel">100%</span> · POWER SYSTEM</small><div class="fuel-line"><span></span></div><button class="upgrade" id="upgrade" disabled>UPGRADE · <span id="upgrade-cost">250</span> CR</button></div>
-  <div class="joystick" id="joystick" aria-label="Movement joystick"><div class="knob" id="knob"></div></div>
-  <div class="actions"><button class="action-btn" id="mine"><span class="symbol">⛏</span><small>HOLD · DIG</small></button></div>
- </div>
-</div>
-</div>
+</section>
+<section id="pause-screen" class="modal hidden"><div class="modal-card"><div class="eyebrow">EXPEDITION PAUSED</div><h2>TAKE A BREATHER</h2><p>Your progress is saved on this device.</p><button id="resume" class="primary">RESUME <b>↗</b></button><button id="restart-stage" class="secondary">RESTART THIS STAGE</button><button id="back-menu" class="secondary">RETURN TO EXPEDITION MAP</button></div></section>
+<section id="complete" class="modal hidden"><div class="modal-card"><div class="eyebrow">LANDMARK CLEARED</div><h2 id="complete-title">THE SUN GATE</h2><div class="stars" id="stars">★★★</div><p id="complete-copy">The site has been cleared.</p><div class="score-line"><span>EXPEDITION SCORE</span><b id="score">0000</b></div><button id="next-stage" class="primary">NEXT LANDMARK <b>↗</b></button><button id="complete-map" class="secondary">BACK TO MAP</button></div></section>
+<section id="map-screen" class="modal hidden"><div class="map-card"><div class="eyebrow">THE ANCIENT ROUTE</div><h2>CHOOSE YOUR LANDMARK</h2><div id="level-list" class="level-list"></div><button id="map-close" class="secondary">BACK TO GAME</button></div></section>
+<div id="toast" class="toast"></div>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
 <script type="module" src="./src/main.js"></script>
 </body></html>
