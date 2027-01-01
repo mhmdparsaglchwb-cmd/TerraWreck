@@ -144,9 +144,9 @@ function deform(){
   const dx=p.getX(i)-bx,dz=p.getZ(i)-bz,d=Math.hypot(dx,dz);
   if(d<2.35){const fall=1-d/2.35,amount=.026*state.level*fall;const before=p.getY(i);const after=Math.max(-2.2,before-amount);p.setY(i,after);if(after<-.72)state.stone+=.004*state.level*fall;hits++;}
  }
- if(hits){p.needsUpdate=true;geo.computeVertexNormals();const gained=hits*.018*state.level;state.dirt+=gained;state.money+=gained*.55;state.fuel-=.012;dustLife=1;for(let i=0;i<dustPositions.length;i+=3){dustPositions[i]=bx+(Math.random()-.5)*3;dustPositions[i+1]=.15+Math.random()*1.1;dustPositions[i+2]=bz+(Math.random()-.5)*3;}dustGeo.attributes.position.needsUpdate=true;save();}
+ if(hits){p.needsUpdate=true;geo.computeVertexNormals();const gained=hits*.018*state.level;state.dirt+=gained;state.money+=gained*.55;state.fuel-=.012;dustLife=1;for(let i=0;i<dustPositions.length;i+=3){dustPositions[i]=bx+(Math.random()-.5)*3;dustPositions[i+1]=.15+Math.random()*1.1;dustPositions[i+2]=bz+(Math.random()-.5)*3;}dustGeo.attributes.position.needsUpdate=true;}
 }
-const clock=new THREE.Clock();let hudTick=0;
+const clock=new THREE.Clock();let hudTick=0,saveClock=0;
 function animate(){
  requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);
  const forward=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0)-state.moveZ;
@@ -161,7 +161,7 @@ function animate(){
  dust.material.opacity=dustLife*.65;dustLife=Math.max(0,dustLife-dt*1.4);
  sun.position.x=machine.position.x-18;sun.position.z=machine.position.z+16;
  renderer.render(scene,camera);
- hudTick+=dt;if(hudTick>.25){hudTick=0;updateHud()}
+ hudTick+=dt;if(hudTick>.25){hudTick=0;updateHud()}saveClock+=dt;if(saveClock>2){saveClock=0;save()}
 }
 function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
 new ResizeObserver(resize).observe(canvas);resize();animate();
