@@ -1,47 +1,34 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#172126">
-<meta name="description" content="TerraWreck: Relic Breakers — a cinematic 3D arcade monument restoration challenge.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#101a20"><meta name="description" content="TerraWreck — Relic Breakers, a 3D ancient-world arcade adventure.">
 <title>TerraWreck: Relic Breakers</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./src/style.css">
 </head>
-<body>
-<main id="game-shell">
-<canvas id="game" aria-label="Three dimensional ancient monument arcade game"></canvas>
-<div id="loading" class="overlay"><div class="loader-mark">TERRAWRECK</div><div class="loader-sub">RELIC BREAKERS</div><div class="loader-track"><i></i></div><small id="load-status">PREPARING THE ANCIENT SITE</small></div>
-<section id="menu" class="screen">
- <div class="menu-top"><div class="brand-mark">T</div><div><div class="eyebrow">AN ARCADE MONUMENT ADVENTURE</div><h1>TERRA<span>WRECK</span></h1></div></div>
- <div class="menu-copy"><div class="gold-rule"></div><h2>RELIC<br>BREAKERS</h2><p>Five forgotten landmarks. Five monumental challenges. Shape the ruins, piece by piece.</p>
- <button id="play" class="primary">ENTER THE EXPEDITION <b>↗</b></button>
- <div class="menu-foot">TOUCH READY · DESKTOP READY · FULL SCREEN</div></div>
-</section>
-<section id="hud" class="hud hidden">
- <header class="topbar">
-  <div class="brand-mini"><span class="brand-mark small">T</span><div><b>TERRAWRECK</b><small>RELIC BREAKERS</small></div></div>
-  <div class="mission"><small id="site-name">GIZA PLATEAU</small><b id="stage-name">THE SUN GATE</b></div>
-  <div class="top-actions"><button id="sound" class="glass-btn" aria-label="Toggle sound">♪</button><button id="full" class="glass-btn" aria-label="Fullscreen">⛶</button><button id="pause" class="glass-btn" aria-label="Pause">Ⅱ</button></div>
- </header>
- <div class="progress-wrap"><div class="progress-label"><span>RESTORATION METER</span><b id="progress-label">0%</b></div><div class="progress-track"><i id="progress-fill"></i></div></div>
- <div class="objective" id="objective">CLEAR THE MARKED RELIC SECTIONS</div>
- <div class="bottom-ui">
-  <div class="stage-dots" id="stage-dots"></div>
-  <div class="controls">
-   <div class="move-pad" id="move-pad"><div class="move-knob" id="move-knob"></div><span>MOVE</span></div>
-   <div class="right-controls"><button id="pulse" class="pulse-btn"><span>✦</span><b>RESONANCE</b><small>HOLD TO ACTIVATE</small></button><button id="jump" class="jump-btn">HOP</button></div>
-  </div>
+<body><main id="app">
+<canvas id="world"></canvas>
+<div id="boot" class="boot"><div class="boot-logo">TERRA<span>WRECK</span></div><div class="boot-sub">RELIC BREAKERS</div><div class="boot-bar"><i></i></div><small id="boot-message">BUILDING THE ANCIENT WORLD</small></div>
+<section id="home" class="screen home">
+ <div class="home-top"><div class="logo-icon">T</div><div><div class="tiny-label">AN ANCIENT WORLD ARCADE</div><div class="wordmark">TERRA<span>WRECK</span></div></div><button id="home-settings" class="round-btn">⚙</button></div>
+ <div class="home-center"><div class="season-tag"><i></i> EXPEDITION 01 · THE LOST KINGDOMS</div><h1>RELIC<br><em>BREAKERS</em></h1><p>Ancient wonders. A world of secrets.<br>Leave your mark on history.</p>
+ <button id="start" class="main-btn"><span id="start-label">START EXPEDITION</span><b>➜</b></button><button id="continue" class="sub-btn">CONTINUE JOURNEY</button>
  </div>
+ <div class="home-bottom"><span>FIVE ANCIENT SITES</span><span>3D EXPLORATION</span><span>YOUR WORLD. YOUR LEGACY.</span></div>
 </section>
-<section id="pause-screen" class="modal hidden"><div class="modal-card"><div class="eyebrow">EXPEDITION PAUSED</div><h2>TAKE A BREATHER</h2><p>Your progress is saved on this device.</p><button id="resume" class="primary">RESUME <b>↗</b></button><button id="restart-stage" class="secondary">RESTART THIS STAGE</button><button id="back-menu" class="secondary">RETURN TO EXPEDITION MAP</button></div></section>
-<section id="complete" class="modal hidden"><div class="modal-card"><div class="eyebrow">LANDMARK CLEARED</div><h2 id="complete-title">THE SUN GATE</h2><div class="stars" id="stars">★★★</div><p id="complete-copy">The site has been cleared.</p><div class="score-line"><span>EXPEDITION SCORE</span><b id="score">0000</b></div><button id="next-stage" class="primary">NEXT LANDMARK <b>↗</b></button><button id="complete-map" class="secondary">BACK TO MAP</button></div></section>
-<section id="map-screen" class="modal hidden"><div class="map-card"><div class="eyebrow">THE ANCIENT ROUTE</div><h2>CHOOSE YOUR LANDMARK</h2><div id="level-list" class="level-list"></div><button id="map-close" class="secondary">BACK TO GAME</button></div></section>
+<section id="hud" class="hud hide">
+ <header class="hud-top"><div class="level-chip"><small id="site">GIZA · EGYPT</small><b id="stage">THE SUN GATE</b></div><div class="growth"><div class="growth-head"><span>RELIC METER</span><b id="growth-value">0 / 100</b></div><div class="meter"><i id="growth-fill"></i></div></div><div class="hud-actions"><button id="map-btn" class="round-btn">⌖</button><button id="pause-btn" class="round-btn">Ⅱ</button></div></header>
+ <div class="target-info"><span class="target-dot"></span><span id="target-label">ANCIENT STONE</span><b id="target-percent">0%</b></div>
+ <div class="hud-bottom"><div class="left-control"><div id="joystick" class="joystick"><div id="stick" class="stick"></div></div><small>MOVE</small></div><div class="right-control"><div id="aim-pad" class="aim-pad"><span class="aim-ring"></span><span class="aim-dot"></span></div><button id="break-btn" class="break-btn"><b>✦</b><span>RELIC<br>BURST</span></button><small class="aim-hint">DRAG TO LOOK · TAP TO BREAK</small></div></div>
+</section>
+<section id="pause" class="modal hide"><div class="panel"><div class="tiny-label">EXPEDITION PAUSED</div><h2>TAKE A MOMENT</h2><button id="resume" class="main-btn">RESUME <b>➜</b></button><button id="restart" class="sub-btn">RESTART SITE</button><button id="to-home" class="sub-btn">MAIN MENU</button></div></section>
+<section id="map" class="modal hide"><div class="panel wide"><div class="tiny-label">YOUR EXPEDITION</div><h2>ANCIENT SITES</h2><div id="site-list" class="site-list"></div><button id="close-map" class="sub-btn">BACK TO WORLD</button></div></section>
+<section id="upgrade" class="modal hide"><div class="panel wide"><div class="tiny-label">RELIC DISCOVERED</div><h2>CHOOSE AN UPGRADE</h2><p class="panel-copy">Pick one improvement for the next part of your expedition.</p><div id="upgrade-list" class="upgrade-list"></div></div></section>
+<section id="result" class="modal hide"><div class="panel"><div class="tiny-label">SITE COMPLETE</div><h2 id="result-title">THE SUN GATE</h2><div id="result-stars" class="stars">★★★</div><p id="result-copy">A forgotten wonder has become a new memory.</p><div class="result-score"><span>RELICS RECOVERED</span><b id="result-score">0000</b></div><button id="next" class="main-btn">NEXT SITE <b>➜</b></button><button id="result-map" class="sub-btn">EXPEDITION MAP</button></div></section>
+<section id="settings" class="modal hide"><div class="panel"><div class="tiny-label">GAME SETTINGS</div><h2>YOUR EXPERIENCE</h2><label class="setting-row">Graphics quality <select id="quality"><option value="high">High</option><option value="balanced" selected>Balanced</option><option value="performance">Performance</option></select></label><label class="setting-row">Sound <input id="sound" type="checkbox" checked></label><button id="close-settings" class="main-btn">DONE <b>✓</b></button></div></section>
 <div id="toast" class="toast"></div>
 </main>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
-<script type="module" src="./src/main.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script><script type="module" src="./src/main.js"></script>
 </body></html>
