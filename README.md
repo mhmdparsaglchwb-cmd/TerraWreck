@@ -1,39 +1,40 @@
 # TerraWreck: Relic Breakers
 
-A full-screen, mobile-first 3D browser arcade game. Explore five stylized ancient sites and clear each landmark section by section using a fictional **Resonance** action.
+A full-screen 3D browser arcade adventure about exploring stylized ancient sites and clearing monumental relic structures, section by section.
 
 ## Play
 
-Open the GitHub Pages deployment:
-
 https://mhmdparsaglchwb-cmd.github.io/TerraWreck/
 
-The game uses Three.js as an ES module from jsDelivr. An internet connection is required to load the engine. Progress is saved locally in the browser on the same device.
+The game is published as a static GitHub Pages site and loads Three.js from jsDelivr. An internet connection is needed to load the game engine. Expedition progress and upgrades are saved locally in the browser.
 
-## Current gameplay
+## Game loop
 
-- Five stages: Sun Gate, Colossus, Obelisk, Temple of Echoes, and Crown Pyramid.
-- Original procedural 3D geometry, generated stone textures, desert scenery, lighting, shadows, and debris effects.
-- Arcade-only fictional resonance interaction. No real-world demolition instructions or simulation.
-- Stage unlocks, stars, score, pause, restart, map, and local progress saving.
-- Touch movement pad, resonance button, hop button, and desktop keyboard controls.
-- Fullscreen mode and responsive portrait / landscape HUD.
+- Explore a small 3D desert island around each landmark.
+- Move around the monument, orbit the camera and aim at highlighted stone sections.
+- Use the fictional arcade **Relic Burst** action to clear a targeted section. This is a stylized game mechanic, not a real-world demolition simulation.
+- Earn relic score and coins, choose occasional upgrade cards, and unlock the next ancient site.
+- Five handcrafted stages: Sun Gate, Broken Colossus, Lost Obelisk, Temple of Echoes and Crown Pyramid.
 
 ## Controls
 
-| Action | Touch | Keyboard |
+| Action | Touch | Desktop |
 |---|---|---|
-| Move | Left movement pad | WASD / arrow keys |
-| Resonance | Hold RESONANCE | E |
-| Hop | HOP | Space |
-| Pause | Top-right pause | Escape |
-| Camera orbit | — | Mouse drag |
-| Camera zoom | — | Mouse wheel |
+| Move | Left joystick | WASD / arrow keys |
+| Look | Drag on right half | Drag with mouse |
+| Clear a section | Relic Burst button | Click / E |
+| Hop | — | Space |
+| Pause | Top-right button | Escape |
 
-## Development
+## Graphics
 
-The project is static-hosted on GitHub Pages. Three.js is loaded as an ES module. The official Three.js manual documents this CDN + static-hosting approach: https://threejs.org/manual/pages/installation.html
+The Settings menu offers High, Balanced and Performance modes. Balanced is the default for mobile devices. The game uses procedural stone textures, original geometry, lighting, shadows and debris effects.
 
-## Publish
+## Project structure
 
-The GitHub Actions workflow in `.github/workflows/deploy.yml` publishes the repository root on pushes to `main`.
+- `index.html` — game interface and overlays
+- `src/main.js` — 3D scene, camera, input, interactions, progression and save data
+- `src/levels.js` — ancient stage definitions
+- `src/style.css` — responsive full-screen interface
+
+The GitHub Actions workflow publishes the repository root to GitHub Pages.
