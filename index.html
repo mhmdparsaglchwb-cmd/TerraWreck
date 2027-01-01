@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"/>
+<meta name="theme-color" content="#151a1c"/>
+<meta name="description" content="TerraWreck — a 3D heavy machinery terrain excavation game."/>
+<title>TerraWreck — Heavy Earthworks</title>
+<link rel="stylesheet" href="./src/style.css"/>
+</head>
+<body>
+<div id="app">
+<canvas id="game" aria-label="TerraWreck 3D game world"></canvas>
+<div class="loading" id="loading"><div class="load-inner"><div class="load-logo">TERRAWRECK</div><div class="load-sub">HEAVY EARTHWORKS SIMULATOR</div><div class="load-bar"></div><small>BUILDING THE SITE…</small></div></div>
+<div class="hud">
+ <div class="topbar">
+  <div class="brand"><div class="logo">T</div><div><strong>TERRAWRECK</strong><small>DESERT EXTRACTION SITE</small></div></div>
+  <div class="stats">
+   <div class="stat"><small>CREDITS</small><b class="gold" id="money">0</b></div>
+   <div class="stat"><small>SOIL</small><b id="dirt">0</b></div>
+   <div class="stat"><small>STONE</small><b id="stone">0</b></div>
+  </div>
+  <div class="right-top"><button class="icon-btn" id="fullscreen" aria-label="Toggle fullscreen">⛶</button><button class="icon-btn" id="reset" aria-label="Reset progress">↻</button></div>
+ </div>
+ <div class="level-card"><b id="level">LEVEL 1</b><small>EXCAVATOR CLASS · E-01</small></div>
+ <div class="toast" id="toast"></div>
+ <div class="hint">DRIVE TO THE DIG SITE · HOLD DIG TO EXTRACT SOIL</div>
+ <div class="bottom">
+  <div class="control-panel machine-info"><strong>EXCAVATOR · E-01</strong><small>FUEL <span id="fuel">100%</span> · POWER SYSTEM</small><div class="fuel-line"><span></span></div><button class="upgrade" id="upgrade" disabled>UPGRADE · <span id="upgrade-cost">250</span> CR</button></div>
+  <div class="joystick" id="joystick" aria-label="Movement joystick"><div class="knob" id="knob"></div></div>
+  <div class="actions"><button class="action-btn" id="mine"><span class="symbol">⛏</span><small>HOLD · DIG</small></button></div>
+ </div>
+</div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body></html>
