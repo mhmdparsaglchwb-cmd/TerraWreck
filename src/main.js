@@ -142,7 +142,7 @@ function deform(){
  const bx=machine.position.x+Math.sin(state.yaw)*3.0,bz=machine.position.z+Math.cos(state.yaw)*3.0;
  for(let i=0;i<p.count;i++){
   const dx=p.getX(i)-bx,dz=p.getZ(i)-bz,d=Math.hypot(dx,dz);
-  if(d<2.35){const fall=1-d/2.35,amount=.026*state.level*fall;p.setY(i,Math.max(-2.2,p.getY(i)-amount));hits++;}
+  if(d<2.35){const fall=1-d/2.35,amount=.026*state.level*fall;const before=p.getY(i);const after=Math.max(-2.2,before-amount);p.setY(i,after);if(after<-.72)state.stone+=.004*state.level*fall;hits++;}
  }
  if(hits){p.needsUpdate=true;geo.computeVertexNormals();const gained=hits*.018*state.level;state.dirt+=gained;state.money+=gained*.55;state.fuel-=.012;dustLife=1;for(let i=0;i<dustPositions.length;i+=3){dustPositions[i]=bx+(Math.random()-.5)*3;dustPositions[i+1]=.15+Math.random()*1.1;dustPositions[i+2]=bz+(Math.random()-.5)*3;}dustGeo.attributes.position.needsUpdate=true;save();}
 }
@@ -152,7 +152,7 @@ function animate(){
  const forward=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0)-state.moveZ;
  const strafe=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+state.moveX;
  const moving=Math.hypot(forward,strafe)>.08;
- if(moving&&state.fuel>0){const dir=new THREE.Vector3(strafe,0,forward).normalize();const angle=Math.atan2(dir.x,dir.z)+state.camYaw;const speed=.085*(state.level>1?1+.08*(state.level-1):1);machine.position.x+=Math.sin(angle)*speed*60*dt;machine.position.z+=Math.cos(angle)*speed*60*dt;state.yaw=THREE.MathUtils.lerp(state.yaw,angle,.12);under.rotation.y=state.yaw;state.fuel=Math.max(0,state.fuel-.025*dt*60)}
+ if(moving&&state.fuel>0){const dir=new THREE.Vector3(strafe,0,forward).normalize();const angle=Math.atan2(dir.x,dir.z)+state.camYaw;const speed=.085*(state.level>1?1+.08*(state.level-1):1);machine.position.x+=Math.sin(angle)*speed*60*dt;machine.position.z+=Math.cos(angle)*speed*60*dt;state.yaw=THREE.MathUtils.lerp(state.yaw,angle,.12);machine.rotation.y=state.yaw;state.fuel=Math.max(0,state.fuel-.025*dt*60)}
  if(state.mining&&state.fuel>0){deform();boomPivot.rotation.x=Math.sin(performance.now()*.006)*.045;bucketPivot.rotation.x=Math.sin(performance.now()*.009)*.08}
  const target=new THREE.Vector3(machine.position.x,machine.position.y+1,machine.position.z);
  const cp=Math.cos(state.camPitch),sp=Math.sin(state.camPitch);
