@@ -25,6 +25,10 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure Pages
         uses: actions/configure-pages@v5
+      - name: Validate JavaScript modules
+        run: |
+          node --input-type=module --check < src/main.js
+          node --input-type=module --check < src/levels.js
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
