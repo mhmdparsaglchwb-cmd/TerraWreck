@@ -36,3 +36,10 @@ Open the repository with GitHub Pages enabled, or serve the root directory with 
 4. Optimize rendering and input for mid-range Android devices.
 
 This is an actively developed prototype foundation, not yet the final multiplayer release.
+
+## Publish on GitHub Pages
+
+1. Open **Settings → Pages** in this repository.
+2. Under **Build and deployment → Source**, choose **GitHub Actions**.
+3. The included workflow deploys the site after pushes to `main`.
+4. After a successful deployment, open the Pages URL shown in the workflow's deployment environment.
